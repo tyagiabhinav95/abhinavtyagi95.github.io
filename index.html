@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinav Tyagi | Business Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2744;
+    --navy-mid: #1a3a5c;
+    --blue: #1d5fa8;
+    --blue-light: #3b82c4;
+    --gold: #c9913a;
+    --gold-light: #e8b96a;
+    --cream: #faf8f4;
+    --cream-dark: #f0ece4;
+    --text: #1a1a2e;
+    --text-muted: #5a6a7e;
+    --white: #ffffff;
+    --border: rgba(15,39,68,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NOISE TEXTURE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,248,244,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--blue) !important; color: var(--white) !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--navy);
+    padding: 160px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,95,168,0.3) 0%, transparent 70%);
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: 50px; left: 50px;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(201,145,58,0.2);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-title {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.75;
+    max-width: 420px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 28px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 14px 28px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+  .hero-right {
+    background: var(--cream-dark);
+    padding: 160px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .stat-card {
+    background: var(--white);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .stat-card:hover { transform: translateY(-3px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+  }
+
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-skills {
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .skills-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-tag.gold { background: var(--gold); color: var(--navy); }
+
+  /* ===== SCROLL INDICATOR ===== */
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--navy), transparent);
+  }
+
+  /* ===== ABOUT ===== */
+  #about {
+    padding: 120px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title em { font-style: italic; color: var(--blue); }
+
+  .about-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .about-content p strong { color: var(--navy); font-weight: 600; }
+
+  .highlight-box {
+    background: var(--navy);
+    color: var(--white);
+    padding: 28px 32px;
+    margin-top: 32px;
+    border-left: 4px solid var(--gold);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  #experience {
+    background: var(--navy);
+    padding: 120px 60px;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 64px;
+  }
+
+  .section-header .section-title { color: var(--white); }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 12px;
+    width: 1px;
+    background: rgba(201,145,58,0.3);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 56px;
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -44px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 3px rgba(201,145,58,0.3);
+  }
+
+  .timeline-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .timeline-company {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+
+  .timeline-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* ===== PROJECTS ===== */
+  #projects {
+    padding: 120px 60px;
+    background: var(--cream);
+  }
+
+  .projects-grid {
+    max-width: 1200px;
+    margin: 64px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--white);
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .project-card:hover { background: var(--navy); }
+
+  .project-card:hover .project-title,
+  .project-card:hover .project-desc { color: var(--white); }
+
+  .project-card:hover .project-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+
+  .project-card:hover .project-num { color: rgba(255,255,255,0.15); }
+
+  .project-card:hover .project-arrow { color: var(--gold); opacity: 1; }
+
+  .project-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem;
+    color: var(--cream-dark);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.3;
+    transition: color 0.3s;
+  }
+
+  .project-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+    transition: color 0.3s;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .project-tag {
+    background: var(--cream-dark);
+    color: var(--text-muted);
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-family: 'DM Mono', monospace;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--blue);
+    opacity: 0;
+    transition: all 0.3s;
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+  }
+
+  /* ===== SKILLS ===== */
+  #skills {
+    background: var(--cream-dark);
+    padding: 120px 60px;
+  }
+
+  .skills-grid {
+    max-width: 1200px;
+    margin: 64px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .skill-category {
+    background: var(--white);
+    padding: 36px 32px;
+    transition: transform 0.3s;
+  }
+
+  .skill-category:hover { transform: translateY(-4px); }
+
+  .skill-category-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .skill-category-name::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .skill-item:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  /* ===== CONTACT ===== */
+  #contact {
+    background: var(--navy);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'CONNECT';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'DM Serif Display', serif;
+    font-size: 18vw;
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-inner .section-title { color: var(--white); margin-bottom: 20px; }
+
+  .contact-desc {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .contact-link:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+
+  .contact-link svg { width: 16px; height: 16px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #080f1a;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 32px 80px; }
+    #about { grid-template-columns: 1fr; padding: 80px 32px; gap: 40px; }
+    #experience, #projects, #skills, #contact { padding: 80px 32px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Abhinav <span>Tyagi</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">📍 Dublin, Ireland — Available Now</div>
+    <h1 class="hero-name">Business<br><em>Analyst</em></h1>
+    <p class="hero-title">8+ Years · Pharma & Life Sciences · Agile · GxP</p>
+    <p class="hero-desc">
+      I turn complex business problems into clear, actionable solutions — bridging the gap between strategy and delivery in regulated, high-stakes environments.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">8+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">SLA Compliance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">35%</div>
+        <div class="stat-label">Visibility Improved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1:1</div>
+        <div class="stat-label">MSc Honours Grade</div>
+      </div>
+    </div>
+
+    <div class="hero-skills">
+      <div class="skills-label">Core Expertise</div>
+      <div class="skill-tags">
+        <span class="skill-tag gold">Requirements Analysis</span>
+        <span class="skill-tag">Stakeholder Management</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag gold">GxP Compliance</span>
+        <span class="skill-tag">Process Mapping</span>
+        <span class="skill-tag">Python</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div>
+    <div class="section-label">About</div>
+    <h2 class="section-title">The story<br><em>so far</em></h2>
+  </div>
+  <div class="about-content reveal">
+    <p>
+      I'm a <strong>Senior Business Analyst</strong> with over 8 years of experience in pharmaceutical and life sciences IT — an industry where precision, compliance, and clarity aren't optional. I've spent my career at the intersection of business strategy and technology delivery, helping organisations make confident decisions backed by data and well-defined requirements.
+    </p>
+    <p>
+      At <strong>Tata Consultancy Services</strong>, I worked embedded within a leading global pharma organisation, leading requirements elicitation, stakeholder engagement, UAT coordination, and Agile delivery across complex transformation programmes in GxP-regulated environments.
+    </p>
+    <p>
+      In 2025, I moved to <strong>Dublin</strong> to pursue an MSc in Business Analytics at Dublin Business School, graduating with <strong>First-Class Honours (1:1)</strong> in 2026 — adding advanced data analytics, machine learning, and BI capabilities to my toolkit. I'm now actively seeking BA roles across pharma, consulting, and fintech in Ireland.
+    </p>
+    <div class="highlight-box">
+      "I don't just document requirements — I understand why they exist, who they serve, and what success looks like. That's the difference between a BA who fills templates and one who drives outcomes."
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label" style="color: rgba(201,145,58,0.7);">Experience</div>
+        <h2 class="section-title">Where I've<br><em style="color: var(--gold-light);">delivered</em></h2>
+      </div>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">FEB 2021 — JAN 2025</div>
+        <div class="timeline-role">Business Analyst / Scrum Master</div>
+        <div class="timeline-company">Tata Consultancy Services · Dublin, Ireland · Pharma Client (GxP Regulated)</div>
+        <ul class="timeline-bullets">
+          <li>Led end-to-end requirements elicitation via structured workshops, producing BRDs, FRDs, and sprint-ready user stories</li>
+          <li>Conducted As-Is/To-Be process mapping across IT and business operations, identifying and quantifying improvement opportunities</li>
+          <li>Coordinated UAT execution — defining acceptance criteria, managing defect triage, ensuring quality delivery</li>
+          <li>Served as Scrum Master for cross-functional teams, running all Agile ceremonies and removing delivery impediments</li>
+          <li>Delivered data-driven KPI dashboards that improved operational visibility by 35%</li>
+          <li>Ensured GxP compliance across all documentation, testing artefacts, and delivery outputs</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">JAN 2017 — JAN 2021</div>
+        <div class="timeline-role">Application Support Analyst / ITSM Specialist</div>
+        <div class="timeline-company">Tata Consultancy Services · India · Pharma Client</div>
+        <ul class="timeline-bullets">
+          <li>Analysed incident and service trends to identify systemic issues; reduced P1/P2 incidents by 20%</li>
+          <li>Gathered and documented operational requirements to support system enhancements and integration projects</li>
+          <li>Managed API, SFTP, and XML integration workflows between enterprise platforms</li>
+          <li>Maintained 98%+ SLA compliance across multiple enterprise application portfolios</li>
+          <li>Developed SOPs and knowledge base documentation, awarded TCS Star Performer</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">JAN 2025 — JAN 2026</div>
+        <div class="timeline-role">MSc Business Analytics — First-Class Honours (1:1)</div>
+        <div class="timeline-company">Dublin Business School · Dublin, Ireland</div>
+        <ul class="timeline-bullets">
+          <li>Advanced modules: Data Analytics, Machine Learning, Business Intelligence, Statistical Modelling</li>
+          <li>Applied Python, SQL, and Power BI to real-world business datasets and predictive modelling projects</li>
+          <li>Graduated with the highest honours classification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div style="max-width:1200px; margin: 0 auto;">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">Selected <em>work</em></h2>
+  </div>
+
+  <div class="projects-grid">
+    <a class="project-card reveal" href="https://github.com/abhinavtyagi-ba" target="_blank">
+      <div class="project-num">01</div>
+      <div class="project-title">Pharma Operations KPI Dashboard</div>
+      <div class="project-desc">Interactive Power BI dashboard tracking SLA compliance, incident trends, and resolution performance for enterprise pharma operations. Improved decision-making visibility by 35%.</div>
+      <div class="project-tags">
+        <span class="project-tag">Power BI</span>
+        <span class="project-tag">DAX</span>
+        <span class="project-tag">SQL</span>
+        <span class="project-tag">ITSM</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/abhinavtyagi-ba" target="_blank">
+      <div class="project-num">02</div>
+      <div class="project-title">Predictive Analytics — Business Forecasting</div>
+      <div class="project-desc">Machine learning model built in Python to forecast business outcomes using historical operational data. Includes feature engineering, model selection, and business interpretation layer.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">Pandas</span>
+        <span class="project-tag">Jupyter</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/abhinavtyagi-ba" target="_blank">
+      <div class="project-num">03</div>
+      <div class="project-title">Requirements Engineering Toolkit</div>
+      <div class="project-desc">A structured set of BA templates and process maps — BRD, FRD, user story formats, stakeholder RACI, and As-Is/To-Be mapping frameworks developed from real pharma delivery experience.</div>
+      <div class="project-tags">
+        <span class="project-tag">BRD / FRD</span>
+        <span class="project-tag">Process Mapping</span>
+        <span class="project-tag">Agile</span>
+        <span class="project-tag">GxP</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/abhinavtyagi-ba" target="_blank">
+      <div class="project-num">04</div>
+      <div class="project-title">SQL Data Analysis — Operational Insights</div>
+      <div class="project-desc">SQL-based analysis project exploring incident patterns, SLA breaches, and change request trends. Translates raw ITSM data into actionable business insights with clear recommendations.</div>
+      <div class="project-tags">
+        <span class="project-tag">SQL</span>
+        <span class="project-tag">MySQL</span>
+        <span class="project-tag">Data Analysis</span>
+        <span class="project-tag">ITSM</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/abhinavtyagi-ba" target="_blank">
+      <div class="project-num">05</div>
+      <div class="project-title">Agile Sprint Tracker & Retrospective Board</div>
+      <div class="project-desc">Lightweight sprint planning and retrospective tool built to demonstrate Agile workflow management. Tracks velocity, burndown, and team improvement actions across iterations.</div>
+      <div class="project-tags">
+        <span class="project-tag">Agile</span>
+        <span class="project-tag">JIRA</span>
+        <span class="project-tag">Confluence</span>
+        <span class="project-tag">Scrum</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+
+    <a class="project-card reveal" href="https://github.com/abhinavtyagi-ba" target="_blank">
+      <div class="project-num">06</div>
+      <div class="project-title">API Integration Testing — Postman Collection</div>
+      <div class="project-desc">Documented Postman test suite for REST API validation, including test cases for endpoint coverage, response validation, and integration scenario testing with detailed BA-level documentation.</div>
+      <div class="project-tags">
+        <span class="project-tag">Postman</span>
+        <span class="project-tag">REST API</span>
+        <span class="project-tag">JSON</span>
+        <span class="project-tag">UAT</span>
+      </div>
+      <span class="project-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="max-width:1200px; margin: 0 auto;">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">What I <em>bring</em></h2>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-category reveal">
+      <div class="skill-category-name">Business Analysis</div>
+      <div class="skill-list">
+        <span class="skill-item">Requirements Elicitation</span>
+        <span class="skill-item">BRD / FRD Writing</span>
+        <span class="skill-item">User Stories</span>
+        <span class="skill-item">Gap Analysis</span>
+        <span class="skill-item">Process Mapping</span>
+        <span class="skill-item">Business Case Development</span>
+        <span class="skill-item">Acceptance Criteria</span>
+        <span class="skill-item">UAT Coordination</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <div class="skill-category-name">Data & Analytics</div>
+      <div class="skill-list">
+        <span class="skill-item">Power BI</span>
+        <span class="skill-item">SQL</span>
+        <span class="skill-item">Python</span>
+        <span class="skill-item">Machine Learning</span>
+        <span class="skill-item">Statistical Modelling</span>
+        <span class="skill-item">Dashboard Design</span>
+        <span class="skill-item">KPI Reporting</span>
+        <span class="skill-item">Pandas / NumPy</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <div class="skill-category-name">Agile & Delivery</div>
+      <div class="skill-list">
+        <span class="skill-item">Scrum</span>
+        <span class="skill-item">Backlog Management</span>
+        <span class="skill-item">Sprint Planning</span>
+        <span class="skill-item">ITSM / ITIL v4</span>
+        <span class="skill-item">Change Management</span>
+        <span class="skill-item">Risk & Issue Mgmt</span>
+        <span class="skill-item">Stakeholder Reporting</span>
+      </div>
+    </div>
+
+    <div class="skill-category reveal">
+      <div class="skill-category-name">Tools & Domain</div>
+      <div class="skill-list">
+        <span class="skill-item">JIRA</span>
+        <span class="skill-item">Confluence</span>
+        <span class="skill-item">Azure DevOps</span>
+        <span class="skill-item">Postman</span>
+        <span class="skill-item">Salesforce CRM</span>
+        <span class="skill-item">GxP / Pharma</span>
+        <span class="skill-item">Regulated Environments</span>
+        <span class="skill-item">Life Sciences</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="color: rgba(201,145,58,0.7); text-align: center; margin-bottom: 16px;">Get in Touch</div>
+    <h2 class="section-title">Let's work<br><em>together</em></h2>
+    <p class="contact-desc">
+      Based in Dublin. Open to BA roles across pharma, fintech, consulting, and enterprise technology. Available immediately. Irish GNIB holder (Stamp 1G).
+    </p>
+    <div class="contact-links">
+      <a href="mailto:abhinavmudgal95@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email Me
+      </a>
+      <a href="https://www.linkedin.com/in/abhinav-tyagi-7a0306189" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/abhinavtyagi-ba" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="tel:+353899611693" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        Call Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Abhinav Tyagi — Dublin, Ireland</span>
+  <span>Business Analyst · MSc Business Analytics (1:1) · 8+ Years Experience</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50 ? '0 2px 20px rgba(0,0,0,0.08)' : 'none';
+  });
+</script>
+
+</body>
+</html>
